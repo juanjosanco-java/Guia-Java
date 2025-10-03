@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuleta Completa de Java</title>
+    <style>
+        :root {
+            --primary: #2575fc;
+            --secondary: #6a11cb;
+            --light: #ffffff;
+            --dark: #333333;
+            --gray: #f5f5f5;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --info: #2196f3;
+            --border-radius: 8px;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --light: #1a1a1a;
+            --dark: #f0f0f0;
+            --gray: #2d2d2d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--gray);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 10px;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin: 15px 0 8px;
+            padding: 8px 0;
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin: 12px 0 6px;
+            color: var(--dark);
+            background: linear-gradient(90deg, var(--primary)20, transparent);
+            padding-left: 8px;
+        }
+
+        .card {
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .code {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 12px;
+            border-radius: 5px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 8px 0;
+            line-height: 1.4;
+            border: 1px solid #444;
+            white-space: pre-wrap;
+            tab-size: 4;
+        }
+
+        .code-keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .code-type {
+            color: #4ec9b0;
+        }
+
+        .code-string {
+            color: #ce9178;
+        }
+
+        .code-comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .code-number {
+            color: #b5cea8;
+        }
+
+        .explanation {
+            background-color: #f8f9fa;
+            border-left: 3px solid var(--info);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .tip {
+            background-color: #e8f5e9;
+            border-left: 3px solid var(--success);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 0 5px 5px 0;
+            color: #333;
+        }
+
+        .warning {
+            background-color: #ffebee;
+            border-left: 3px solid var(--danger);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 0 5px 5px 0;
+            color: #333;
+        }
+
+        .note {
+            background-color: #fff3e0;
+            border-left: 3px solid var(--warning);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 0 5px 5px 0;
+            color: #333;
+        }
+
+        .analysis {
+            background-color: #e3f2fd;
+            border-left: 3px solid var(--info);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 0 5px 5px 0;
+            color: #333;
+        }
+
+        .pattern {
+            background-color: #f3e5f5;
+            border-left: 3px solid #9c27b0;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 0 5px 5px 0;
+            color: #333;
+        }
+
+        .step-by-step {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            color: #333;
+        }
+
+        .step {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            border-left: 3px solid var(--secondary);
+            color: #333;
+        }
+
+        .step-number {
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .operators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .operator-item {
+            background: #f8f9fa;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            font-size: 0.85rem;
+            color: #333;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            flex: 1;
+            min-width: 110px;
+            font-size: 0.85rem;
+        }
+
+        .btn:hover {
+            background-color: #1a5fd8;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--info);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .search-container {
+            margin-bottom: 12px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--primary);
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .section {
+            display: block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .topic-index {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .topic-btn {
+            background: var(--light);
+            border: 2px solid var(--primary);
+            border-radius: var(--border-radius);
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        .topic-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            gap: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 13px;
+            }
+            
+            h1 {
+                font-size: 1.4rem;
+            }
+            
+            h2 {
+                font-size: 1.2rem;
+            }
+            
+            .code {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+            
+            .btn {
+                min-width: 100%;
+            }
+            
+            .topic-index {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☕ Guia Completa de Java</h1>
+            <p class="subtitle">Todo lo esencial para programar en Java + Ejercicios de cada quincena</p>
+        </header>
+        
+        <div class="controls">
+            <button class="btn" onclick="toggleDarkMode()">🌙 Modo Oscuro</button>
+            <button class="btn" onclick="scrollToTop()">⬆️ Arriba</button>
+            <button class="btn btn-secondary" onclick="showSection('index')">📚 Índice</button>
+            <button class="btn btn-success" onclick="showSection('ejercicios')">🎯 Ejercicios Unidad 2</button>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="🔍 Buscar en la chuleta..." onkeyup="filterContent(this.value)">
+        </div>
+        
+        <!-- ÍNDICE -->
+        <div id="index" class="section">
+            <h2>📋 Índice de Temas</h2>
+            <div class="topic-index">
+                <div class="topic-btn" onclick="showSection('estructura')">Estructura Básica</div>
+                <div class="topic-btn" onclick="showSection('variables')">Variables y Tipos</div>
+                <div class="topic-btn" onclick="showSection('operadores')">Operadores</div>
+                <div class="topic-btn" onclick="showSection('condicionales')">Condicionales</div>
+                <div class="topic-btn" onclick="showSection('bucles')">Bucles</div>
+                <div class="topic-btn" onclick="showSection('arrays')">Arrays</div>
+                <div class="topic-btn" onclick="showSection('funciones')">Funciones</div>
+                <div class="topic-btn" onclick="showSection('clases')">Clases y Objetos</div>
+                <div class="topic-btn" onclick="showSection('string')">Strings</div>
+                <div class="topic-btn" onclick="showSection('excepciones')">Excepciones</div>
+                <div class="topic-btn" onclick="showSection('colecciones')">Colecciones</div>
+                <div class="topic-btn" onclick="showSection('patrones')">Patrones Comunes</div>
+                <div class="topic-btn" onclick="showSection('ejercicios')">🎯 Ejercicios Unidad 2</div>
+            </div>
+        </div>
+
+        <!-- EJERCICIOS UNIDAD 2 -->
+        <div id="ejercicios" class="section hidden">
+            <div class="card">
+                <h2>🎯 Ejercicios Unidad 2 - Análisis Completo</h2>
+                
+                <div class="step-by-step">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <strong>Leer el enunciado 2 veces</strong> - Identificar requisitos y datos
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <strong>Identificar entradas/salidas</strong> - ¿Qué pide? ¿Qué datos necesita?
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <strong>Elegir estructuras</strong> - if/else, for, while según el problema
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <strong>Planificar variables</strong> - ¿Cuáles van fuera/dentro de bucles?
+                    </div>
+                    <div class="step">
+                        <span class="step-number">5</span>
+                        <strong>Probar con ejemplos</strong> - Verificar que la lógica funciona
+                    </div>
+                </div>
+            </div>
+
+            <!-- EJERCICIO 1 -->
+            <div class="card">
+                <h2>📊 Ejercicio 1: Mayor y Menor de N números</h2>
+                
+                <div class="analysis">
+                    <strong>Análisis:</strong> Necesitamos procesar N números y encontrar extremos
+                </div>
+
+                <div class="code">
+<span class="code-keyword">public class</span> <span class="code-type">MayorMenor</span> {
+    <span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+        <span class="code-type">Scanner</span> sc = <span class="code-keyword">new</span> <span class="code-type">Scanner</span>(<span class="code-type">System</span>.in);
+        
+        <span class="code-comment">// 1. Preguntar cuántos números</span>
+        <span class="code-type">System</span>.out.print(<span class="code-string">"¿Cuántos números vas a ingresar? "</span>);
+        <span class="code-keyword">int</span> N = <span class="code-type">Integer</span>.parseInt(sc.nextLine());
+        
+        <span class="code-comment">// 2. Primer número como referencia</span>
+        <span class="code-type">System</span>.out.print(<span class="code-string">"Introduce un número: "</span>);
+        <span class="code-keyword">int</span> numero = <span class="code-type">Integer</span>.parseInt(sc.nextLine());
+        
+        <span class="code-keyword">int</span> mayor = numero;
+        <span class="code-keyword">int</span> menor = numero;
+        
+        <span class="code-comment">// 3. Bucle para los números restantes</span>
+        <span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = <span class="code-number">2</span>; i <= N; i++) {
+            <span class="code-type">System</span>.out.print(<span class="code-string">"Introduce un número: "</span>);
+            numero = <span class="code-type">Integer</span>.parseInt(sc.nextLine());
+            
+            <span class="code-keyword">if</span> (numero > mayor) {
+                mayor = numero;
+            }
+            <span class="code-keyword">if</span> (numero < menor) {
+                menor = numero;
+            }
+        }
+        
+        <span class="code-type">System</span>.out.println(<span class="code-string">"El mayor número es: "</span> + mayor);
+        <span class="code-type">System</span>.out.println(<span class="code-string">"El menor número es: "</span> + menor);
+    }
+}</div>
+
+                <div class="tip">
+                    <strong>💡 Clave:</strong> Inicializar mayor/menor con el primer número. 
+                    Bucle empieza en 2 porque ya procesamos el primero.
+                </div>
+            </div>
+
+            <!-- EJERCICIO 2 -->
+            <div class="card">
+                <h2>💰 Ejercicio 2: Cuota de Abono</h2>
+                
+                <div class="analysis">
+                    <strong>Análisis:</strong> Decisiones basadas en edad y condición adicional
+                </div>
+
+                <div class="code">
+<span class="code-keyword">public class</span> <span class="code-type">Socios</span> {
+    <span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+        <span class="code-type">Scanner</span> sc = <span class="code-keyword">new</span> <span class="code-type">Scanner</span>(<span class="code-type">System</span>.in);
+        <span class="code-keyword">final double</span> CUOTA_BASE = <span class="code-number">800</span>;
+        <span class="code-keyword">double</span> cuotaFinal;
+        
+        <span class="code-comment">// 1. Preguntar edad (criterio principal)</span>
+        <span class="code-type">System</span>.out.print(<span class="code-string">"¿Que edad tienes?: "</span>);
+        <span class="code-keyword">int</span> edad = <span class="code-type">Integer</span>.parseInt(sc.nextLine());
+        
+        <span class="code-comment">// 2. Estructura de decisiones anidadas</span>
+        <span class="code-keyword">if</span> (edad > <span class="code-number">65</span>) {
+            cuotaFinal = CUOTA_BASE * <span class="code-number">0.60</span>;  <span class="code-comment">// 40% descuento</span>
+        } <span class="code-keyword">else if</span> (edad < <span class="code-number">21</span>) {
+            <span class="code-comment">// 3. Pregunta adicional solo para menores</span>
+            <span class="code-type">System</span>.out.print(<span class="code-string">"¿Tus padres son socios? (s/n): "</span>);
+            <span class="code-type">String</span> respuesta = sc.nextLine();
+            
+            <span class="code-keyword">if</span> (respuesta.equalsIgnoreCase(<span class="code-string">"s"</span>)) {
+                cuotaFinal = CUOTA_BASE * <span class="code-number">0.55</span>;  <span class="code-comment">// 45% descuento</span>
+            } <span class="code-keyword">else</span> {
+                cuotaFinal = CUOTA_BASE * <span class="code-number">0.75</span>;  <span class="code-comment">// 25% descuento</span>
+            }
+        } <span class="code-keyword">else</span> {
+            cuotaFinal = CUOTA_BASE;  <span class="code-comment">// Sin descuento</span>
+        }
+        
+        <span class="code-type">System</span>.out.println(<span class="code-string">"La cuota a pagar es: "</span> + cuotaFinal + <span class="code-string">" euros"</span>);
+    }
+}</div>
+
+                <div class="tip">
+                    <strong>💡 Clave:</strong> Usar if-else if-else para rangos de edad. 
+                    Pregunta adicional SOLO cuando es necesario.
+                </div>
+            </div>
+
+            <!-- EJERCICIO 3 -->
+            <div class="card">
+                <h2>🍇 Ejercicio 3: Vinicultores</h2>
+                
+                <div class="analysis">
+                    <strong>Análisis:</strong> Tabla de decisiones con tipo y tamaño
+                </div>
+
+                <div class="code">
+<span class="code-keyword">public class</span> <span class="code-type">Vinicultores</span> {
+    <span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+        <span class="code-type">Scanner</span> sc = <span class="code-keyword">new</span> <span class="code-type">Scanner</span>(<span class="code-type">System</span>.in);
+        
+        <span class="code-comment">// 1. Datos básicos</span>
+        <span class="code-type">System</span>.out.print(<span class="code-string">"Precio inicial por kilo: "</span>);
+        <span class="code-keyword">double</span> precioInicial = <span class="code-type">Double</span>.parseDouble(sc.nextLine());
+        
+        <span class="code-type">System</span>.out.print(<span class="code-string">"Tipo de uva (A/B): "</span>);
+        <span class="code-type">String</span> tipoUva = sc.nextLine();
+        
+        <span class="code-type">System</span>.out.print(<span class="code-string">"Tamaño (1/2): "</span>);
+        <span class="code-keyword">int</span> tamanyoUva = <span class="code-type">Integer</span>.parseInt(sc.nextLine());
+        
+        <span class="code-keyword">double</span> precioFinal = precioInicial;
+        <span class="code-keyword">boolean</span> calculoCorrecto = <span class="code-keyword">true</span>;
+        
+        <span class="code-comment">// 2. Decisiones anidadas</span>
+        <span class="code-keyword">if</span> (tipoUva.equalsIgnoreCase(<span class="code-string">"A"</span>)) {
+            <span class="code-keyword">if</span> (tamanyoUva == <span class="code-number">1</span>) {
+                precioFinal += <span class="code-number">0.20</span>;
+            } <span class="code-keyword">else if</span> (tamanyoUva == <span class="code-number">2</span>) {
+                precioFinal += <span class="code-number">0.30</span>;
+            } <span class="code-keyword">else</span> {
+                <span class="code-type">System</span>.out.println(<span class="code-string">"Tamaño no válido"</span>);
+                calculoCorrecto = <span class="code-keyword">false</span>;
+            }
+        } <span class="code-keyword">else if</span> (tipoUva.equalsIgnoreCase(<span class="code-string">"B"</span>)) {
+            <span class="code-keyword">if</span> (tamanyoUva == <span class="code-number">1</span>) {
+                precioFinal -= <span class="code-number">0.30</span>;
+            } <span class="code-keyword">else if</span> (tamanyoUva == <span class="code-number">2</span>) {
+                precioFinal -= <span class="code-number">0.50</span>;
+            } <span class="code-keyword">else</span> {
+                <span class="code-type">System</span>.out.println(<span class="code-string">"Tamaño no válido"</span>);
+                calculoCorrecto = <span class="code-keyword">false</span>;
+            }
+        } <span class="code-keyword">else</span> {
+            <span class="code-type">System</span>.out.println(<span class="code-string">"Tipo no válido"</span>);
+            calculoCorrecto = <span class="code-keyword">false</span>;
+        }
+        
+        <span class="code-comment">// 3. Mostrar resultado solo si no hubo errores</span>
+        <span class="code-keyword">if</span> (calculoCorrecto) {
+            <span class="code-type">System</span>.out.println(<span class="code-string">"Precio final: "</span> + precioFinal);
+        }
+    }
+}</div>
+
+                <div class="tip">
+                    <strong>💡 Clave:</strong> Estructura if anidada. Variable booleana para control de errores.
+                </div>
+            </div>
+
+            <!-- EJERCICIO 4 -->
+            <div class="card">
+                <h2>🧾 Ejercicio 4: Facturación</h2>
+                
+                <div class="analysis">
+                    <strong>Análisis:</strong> Procesar múltiples datos y acumular resultados
+                </div>
+
+                <div class="code">
+<span class="code-keyword">public class</span> <span class="code-type">Facturacion</span> {
+    <span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+        <span class="code-type">Scanner</span> sc = <span class="code-keyword">new</span> <span class="code-type">Scanner</span>(<span class="code-type">System</span>.in);
+        
+        <span class="code-comment">// 1. VARIABLES FUERA DEL BUCLE (acumuladores)</span>
+        <span class="code-keyword">double</span> facturacionTotal = <span class="code-number">0</span>;
+        <span class="code-keyword">int</span> litrosArticulo1 = <span class="code-number">0</span>;
+        <span class="code-keyword">int</span> facturasMas600 = <span class="code-number">0</span>;
+        
+        <span class="code-type">System</span>.out.println(<span class="code-string">"Introduce 5 facturas:"</span>);
+        
+        <span class="code-comment">// 2. Bucle for (sabemos que son 5)</span>
+        <span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = <span class="code-number">1</span>; i <= <span class="code-number">5</span>; i++) {
+            <span class="code-comment">// VARIABLES DENTRO DEL BUCLE (temporales)</span>
+            <span class="code-type">System</span>.out.print(<span class="code-string">"Código artículo: "</span>);
+            <span class="code-keyword">int</span> codigo = <span class="code-type">Integer</span>.parseInt(sc.nextLine());
+            
+            <span class="code-type">System</span>.out.print(<span class="code-string">"Litros: "</span>);
+            <span class="code-keyword">double</span> litros = <span class="code-type">Double</span>.parseDouble(sc.nextLine());
+            
+            <span class="code-type">System</span>.out.print(<span class="code-string">"Precio por litro: "</span>);
+            <span class="code-keyword">double</span> precioLitro = <span class="code-type">Double</span>.parseDouble(sc.nextLine());
+            
+            <span class="code-comment">// 3. Cálculos y acumulaciones</span>
+            <span class="code-keyword">double</span> importeFactura = litros * precioLitro;
+            facturacionTotal += importeFactura;  <span class="code-comment">// Acumular</span>
+            
+            <span class="code-keyword">if</span> (codigo == <span class="code-number">1</span>) {
+                litrosArticulo1 += litros;  <span class="code-comment">// Acumular solo artículo 1</span>
+            }
+            
+            <span class="code-keyword">if</span> (importeFactura > <span class="code-number">600</span>) {
+                facturasMas600++;  <span class="code-comment">// Contar</span>
+            }
+        }
+        
+        <span class="code-comment">// 4. Mostrar resultados finales</span>
+        <span class="code-type">System</span>.out.println(<span class="code-string">"Facturación total: "</span> + facturacionTotal);
+        <span class="code-type">System</span>.out.println(<span class="code-string">"Litros artículo 1: "</span> + litrosArticulo1);
+        <span class="code-type">System</span>.out.println(<span class="code-string">"Facturas >600€: "</span> + facturasMas600);
+    }
+}</div>
+
+                <div class="tip">
+                    <strong>💡 Clave:</strong> Variables fuera (acumuladores) vs dentro (temporales) del bucle.
+                </div>
+            </div>
+
+            <!-- EJERCICIO 5 -->
+            <div class="card">
+                <h2>🎮 Ejercicio 5: Adivinanza</h2>
+                
+                <div class="analysis">
+                    <strong>Análisis:</strong> Juego con intentos limitados y retroalimentación
+                </div>
+
+                <div class="code">
+<span class="code-keyword">public class</span> <span class="code-type">Adivinanza</span> {
+    <span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+        <span class="code-type">Scanner</span> sc = <span class="code-keyword">new</span> <span class="code-type">Scanner</span>(<span class="code-type">System</span>.in);
+        
+        <span class="code-comment">// 1. Generar número aleatorio</span>
+        <span class="code-keyword">int</span> numeroAdivinar = (<span class="code-keyword">int</span>) (<span class="code-type">Math</span>.random() * <span class="code-number">100</span>) + <span class="code-number">1</span>;
+        <span class="code-keyword">int</span> intento;
+        <span class="code-keyword">int</span> oportunidades = <span class="code-number">5</span>;
+        <span class="code-keyword">boolean</span> adivinado = <span class="code-keyword">false</span>;
+        
+        <span class="code-type">System</span>.out.println(<span class="code-string">"Adivina el número (1-100). Tienes 5 intentos."</span>);
+        
+        <span class="code-comment">// 2. Bucle while con dos condiciones de salida</span>
+        <span class="code-keyword">while</span> (oportunidades > <span class="code-number">0</span> && !adivinado) {
+            <span class="code-type">System</span>.out.print(<span class="code-string">"Introduce un número: "</span>);
+            intento = <span class="code-type">Integer</span>.parseInt(sc.nextLine());
+            
+            <span class="code-keyword">if</span> (intento == numeroAdivinar) {
+                <span class="code-type">System</span>.out.println(<span class="code-string">"¡Correcto!"</span>);
+                adivinado = <span class="code-keyword">true</span>;
+            } <span class="code-keyword">else</span> {
+                oportunidades--;  <span class="code-comment">// Reducir intentos</span>
+                
+                <span class="code-comment">// 3. Dar pista</span>
+                <span class="code-keyword">if</span> (intento > numeroAdivinar) {
+                    <span class="code-type">System</span>.out.println(<span class="code-string">"El número es MENOR"</span>);
+                } <span class="code-keyword">else</span> {
+                    <span class="code-type">System</span>.out.println(<span class="code-string">"El número es MAYOR"</span>);
+                }
+                
+                <span class="code-keyword">if</span> (oportunidades > <span class="code-number">0</span>) {
+                    <span class="code-type">System</span>.out.println(<span class="code-string">"Te quedan "</span> + oportunidades + <span class="code-string">" intentos"</span>);
+                }
+            }
+        }
+        
+        <span class="code-comment">// 4. Mensaje final</span>
+        <span class="code-keyword">if</span> (adivinado) {
+            <span class="code-type">System</span>.out.println(<span class="code-string">"¡Ganaste!"</span>);
+        } <span class="code-keyword">else</span> {
+            <span class="code-type">System</span>.out.println(<span class="code-string">"Perdiste. El número era: "</span> + numeroAdivinar);
+        }
+    }
+}</div>
+
+                <div class="tip">
+                    <strong>💡 Clave:</strong> Bucle while con dos condiciones. Variable booleana para controlar el juego.
+                </div>
+            </div>
+
+            <!-- PATRONES COMUNES -->
+            <div class="card">
+                <h2>🎯 Patrones Comunes en Todos los Ejercicios</h2>
+                
+                <div class="pattern">
+                    <h3>🔄 Estructuras de Control</h3>
+                    <p><strong>if-else if-else</strong> - Para decisiones múltiples (Ejercicio 2, 3)</p>
+                    <p><strong>for</strong> - Cuando sabemos exactamente cuántas iteraciones (Ejercicio 1, 4)</p>
+                    <p><strong>while</strong> - Cuando depende de una condición (Ejercicio 5)</p>
+                </div>
+
+                <div class="pattern">
+                    <h3>📊 Manejo de Variables</h3>
+                    <p><strong>Acumuladores</strong> - Variables que suman valores (facturacionTotal)</p>
+                    <p><strong>Contadores</strong> - Variables que incrementan en 1 (facturasMas600++)</p>
+                    <p><strong>Bandera booleana</strong> - Controlan el flujo (adivinado, calculoCorrecto)</p>
+                </div>
+
+                <div class="pattern">
+                    <h3>⚡ Operadores Esenciales</h3>
+                    <div class="operators-grid">
+                        <div class="operator-item"><strong>==</strong> Igual a<br><code>if (edad == 18)</code></div>
+                        <div class="operator-item"><strong>!=</strong> Diferente de<br><code>if (respuesta != "s")</code></div>
+                        <div class="operator-item"><strong>&gt; &lt;</strong> Mayor/Menor<br><code>if (edad > 65)</code></div>
+                        <div class="operator-item"><strong>+=</strong> Suma y asigna<br><code>total += cantidad</code></div>
+                        <div class="operator-item"><strong>-=</strong> Resta y asigna<br><code>saldo -= precio</code></div>
+                        <div class="operator-item"><strong>++ --</strong> Incremento/Decremento<br><code>contador++</code></div>
+                        <div class="operator-item"><strong>&&</strong> AND lógico<br><code>if (a > 0 && b < 10)</code></div>
+                        <div class="operator-item"><strong>||</strong> OR lógico<br><code>if (edad < 18 || edad > 65)</code></div>
+                        <div class="operator-item"><strong>!</strong> NOT lógico<br><code>if (!adivinado)</code></div>
+                        <div class="operator-item"><strong>.equals()</strong> Comparar strings<br><code>texto.equals("hola")</code></div>
+                    </div>
+                </div>
+
+                <div class="pattern">
+                    <h3>🎪 Entrada de Datos - PATRÓN CORRECTO</h3>
+                    <div class="code">
+<span class="code-comment">// SIEMPRE usar este patrón para evitar problemas:</span>
+<span class="code-type">Scanner</span> sc = <span class="code-keyword">new</span> <span class="code-type">Scanner</span>(<span class="code-type">System</span>.in);
+
+<span class="code-comment">// Para números enteros:</span>
+<span class="code-keyword">int</span> numero = <span class="code-type">Integer</span>.parseInt(sc.nextLine());
+
+<span class="code-comment">// Para números decimales:</span>
+<span class="code-keyword">double</span> decimal = <span class="code-type">Double</span>.parseDouble(sc.nextLine());
+
+<span class="code-comment">// Para texto:</span>
+<span class="code-type">String</span> texto = sc.nextLine();</div>
+                </div>
+            </div>
+
+            <!-- CONSEJOS FINALES -->
+            <div class="card">
+                <h2>💡 Consejos para Resolver Ejercicios</h2>
+                
+                <div class="tip">
+                    <strong>1. Divide y vencerás</strong> - Resuelve el problema por partes pequeñas
+                </div>
+                
+                <div class="tip">
+                    <strong>2. Prueba con ejemplos simples</strong> - Verifica que tu lógica funciona
+                </div>
+                
+                <div class="tip">
+                    <strong>3. Variables fuera vs dentro del bucle</strong><br>
+                    • <strong>FUERA</strong>: acumuladores, contadores, resultados finales<br>
+                    • <strong>DENTRO</strong>: datos temporales de cada iteración
+                </div>
+                
+                <div class="tip">
+                    <strong>4. Usa nombres descriptivos</strong><br>
+                    • <code>facturacionTotal</code> en vez de <code>ft</code><br>
+                    • <code>litrosArticulo1</code> en vez de <code>la1</code>
+                </div>
+                
+                <div class="tip">
+                    <strong>5. Comenta tu código</strong> - Explica qué hace cada sección
+                </div>
+            </div>
+        </div>
+
+        <!-- ESTRUCTURA BÁSICA -->
+        <div id="estructura" class="section hidden">
+            <div class="card">
+                <h2>🏗️ Estructura Básica de un Programa Java</h2>
+                
+                <div class="code"><span class="code-keyword">public class</span> <span class="code-type">MiPrograma</span> {
+    <span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+        <span class="code-comment">// Tu código aquí</span>
+        <span class="code-type">System</span>.out.println(<span class="code-string">"¡Hola Mundo!"</span>);
+    }
+}</div>
+                
+                <div class="explanation">
+                    <strong>Explicación:</strong><br>
+                    • <code>public class MiPrograma</code> - Define una clase pública (el nombre debe coincidir con el archivo)<br>
+                    • <code>public static void main(String[] args)</code> - Método principal donde empieza la ejecución<br>
+                    • <code>System.out.println()</code> - Imprime texto en la consola
+                </div>
+            </div>
+        </div>
+
+        <!-- VARIABLES Y TIPOS -->
+        <div id="variables" class="section hidden">
+            <div class="card">
+                <h2>📦 Variables y Tipos de Datos</h2>
+                
+                <h3>Tipos Primitivos</h3>
+                <div class="code"><span class="code-comment">// Enteros</span>
+<span class="code-keyword">int</span> edad = <span class="code-number">25</span>;
+<span class="code-keyword">long</span> numeroGrande = <span class="code-number">1000000000L</span>;
+<span class="code-keyword">byte</span> pequeño = <span class="code-number">127</span>;
+<span class="code-keyword">short</span> mediano = <span class="code-number">32000</span>;
+
+<span class="code-comment">// Decimales</span>
+<span class="code-keyword">double</span> precio = <span class="code-number">19.99</span>;
+<span class="code-keyword">float</span> altura = <span class="code-number">1.75f</span>;
+
+<span class="code-comment">// Otros</span>
+<span class="code-keyword">boolean</span> esMayor = <span class="code-keyword">true</span>;
+<span class="code-keyword">char</span> letra = <span class="code-string">'A'</span>;</div>
+                
+                <h3>Declaración y Asignación</h3>
+                <div class="code"><span class="code-comment">// Declaración</span>
+<span class="code-keyword">int</span> numero;
+
+<span class="code-comment">// Asignación</span>
+numero = <span class="code-number">10</span>;
+
+<span class="code-comment">// Declaración y asignación en una línea</span>
+<span class="code-type">String</span> nombre = <span class="code-string">"Juan"</span>;
+
+<span class="code-comment">// Constantes (no se pueden cambiar)</span>
+<span class="code-keyword">final double</span> PI = <span class="code-number">3.1416</span>;
+<span class="code-keyword">final int</span> DIAS_SEMANA = <span class="code-number">7</span>;</div>
+            </div>
+        </div>
+
+        <!-- OPERADORES -->
+        <div id="operadores" class="section hidden">
+            <div class="card">
+                <h2>⚡ Operadores en Java</h2>
+                
+                <h3>Operadores de Comparación</h3>
+                <div class="operators-grid">
+                    <div class="operator-item"><strong>==</strong> Igual a</div>
+                    <div class="operator-item"><strong>!=</strong> Diferente de</div>
+                    <div class="operator-item"><strong>&gt;</strong> Mayor que</div>
+                    <div class="operator-item"><strong>&lt;</strong> Menor que</div>
+                    <div class="operator-item"><strong>&gt;=</strong> Mayor o igual</div>
+                    <div class="operator-item"><strong>&lt;=</strong> Menor o igual</div>
+                </div>
+
+                <h3>Operadores de Asignación</h3>
+                <div class="code"><span class="code-keyword">int</span> x = <span class="code-number">10</span>;
+x += <span class="code-number">5</span>;   <span class="code-comment">// x = 15</span>
+x -= <span class="code-number">3</span>;   <span class="code-comment">// x = 12</span>
+x *= <span class="code-number">2</span>;   <span class="code-comment">// x = 24</span>
+x /= <span class="code-number">4</span>;   <span class="code-comment">// x = 6</span>
+x++;      <span class="code-comment">// x = 7</span>
+x--;      <span class="code-comment">// x = 6</span></div>
+
+                <h3>Operadores Lógicos</h3>
+                <div class="code"><span class="code-keyword">boolean</span> a = <span class="code-keyword">true</span>, b = <span class="code-keyword">false</span>;
+
+<span class="code-keyword">if</span> (a && b) { }   <span class="code-comment">// AND - ambos true</span>
+<span class="code-keyword">if</span> (a || b) { }   <span class="code-comment">// OR - al menos uno true</span>
+<span class="code-keyword">if</span> (!a) { }      <span class="code-comment">// NOT - invierte el valor</span></div>
+            </div>
+        </div>
+
+        <!-- CONDICIONALES -->
+        <div id="condicionales" class="section hidden">
+            <div class="card">
+                <h2>❓ Estructuras Condicionales</h2>
+                
+                <h3>IF - ELSE</h3>
+                <div class="code"><span class="code-keyword">int</span> edad = <span class="code-number">18</span>;
+
+<span class="code-keyword">if</span> (edad >= <span class="code-number">18</span>) {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Eres mayor de edad"</span>);
+} <span class="code-keyword">else</span> {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Eres menor de edad"</span>);
+}</div>
+                
+                <h3>ELSE IF (Múltiples condiciones)</h3>
+                <div class="code"><span class="code-keyword">int</span> nota = <span class="code-number">85</span>;
+
+<span class="code-keyword">if</span> (nota >= <span class="code-number">90</span>) {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Sobresaliente"</span>);
+} <span class="code-keyword">else if</span> (nota >= <span class="code-number">70</span>) {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Notable"</span>);
+} <span class="code-keyword">else if</span> (nota >= <span class="code-number">50</span>) {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Aprobado"</span>);
+} <span class="code-keyword">else</span> {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Suspenso"</span>);
+}</div>
+            </div>
+        </div>
+
+        <!-- BUCLES -->
+        <div id="bucles" class="section hidden">
+            <div class="card">
+                <h2>🔄 Bucles e Iteraciones</h2>
+                
+                <h3>FOR (Bucle contado)</h3>
+                <div class="code"><span class="code-comment">// Imprimir números del 0 al 4</span>
+<span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = <span class="code-number">0</span>; i < <span class="code-number">5</span>; i++) {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Iteración: "</span> + i);
+}</div>
+                
+                <h3>WHILE (Bucle condicional)</h3>
+                <div class="code"><span class="code-keyword">int</span> i = <span class="code-number">0</span>;
+<span class="code-keyword">while</span> (i < <span class="code-number">5</span>) {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Iteración: "</span> + i);
+    i++;
+}</div>
+            </div>
+        </div>
+
+        <!-- ARRAYS -->
+        <div id="arrays" class="section hidden">
+            <div class="card">
+                <h2>📊 Arrays (Arreglos)</h2>
+                
+                <h3>Declaración e Inicialización</h3>
+                <div class="code"><span class="code-comment">// Array de 5 elementos (valores iniciales: 0)</span>
+<span class="code-keyword">int</span>[] numeros = <span class="code-keyword">new int</span>[<span class="code-number">5</span>];
+
+<span class="code-comment">// Array con valores iniciales</span>
+<span class="code-keyword">int</span>[] edades = {<span class="code-number">25</span>, <span class="code-number">30</span>, <span class="code-number">18</span>, <span class="code-number">42</span>, <span class="code-number">35</span>};
+
+<span class="code-comment">// Array de Strings</span>
+<span class="code-type">String</span>[] nombres = {<span class="code-string">"Ana"</span>, <span class="code-string">"Luis"</span>, <span class="code-string">"Marta"</span>};</div>
+                
+                <h3>Acceso y Modificación</h3>
+                <div class="code"><span class="code-keyword">int</span>[] numeros = {<span class="code-number">10</span>, <span class="code-number">20</span>, <span class="code-number">30</span>, <span class="code-number">40</span>, <span class="code-number">50</span>};
+
+<span class="code-comment">// Acceder a elementos (índices empiezan en 0)</span>
+<span class="code-keyword">int</span> primero = numeros[<span class="code-number">0</span>];   <span class="code-comment">// 10</span>
+<span class="code-keyword">int</span> tercero = numeros[<span class="code-number">2</span>];   <span class="code-comment">// 30</span>
+
+<span class="code-comment">// Modificar elementos</span>
+numeros[<span class="code-number">1</span>] = <span class="code-number">25</span>;   <span class="code-comment">// Ahora {10, 25, 30, 40, 50}</span>
+
+<span class="code-comment">// Longitud del array</span>
+<span class="code-keyword">int</span> longitud = numeros.length;  <span class="code-comment">// 5</span></div>
+            </div>
+        </div>
+
+        <!-- FUNCIONES -->
+        <div id="funciones" class="section hidden">
+            <div class="card">
+                <h2>⚙️ Funciones (Métodos)</h2>
+                
+                <h3>Método con retorno</h3>
+                <div class="code"><span class="code-keyword">public static int</span> sumar(<span class="code-keyword">int</span> a, <span class="code-keyword">int</span> b) {
+    <span class="code-keyword">return</span> a + b;
+}</div>
+                
+                <h3>Método sin retorno (void)</h3>
+                <div class="code"><span class="code-keyword">public static void</span> saludar(<span class="code-type">String</span> nombre) {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Hola, "</span> + nombre);
+}</div>
+                
+                <h3>Llamada a métodos</h3>
+                <div class="code"><span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+    <span class="code-comment">// Llamar método con retorno</span>
+    <span class="code-keyword">int</span> resultado = sumar(<span class="code-number">5</span>, <span class="code-number">3</span>);
+    <span class="code-type">System</span>.out.println(<span class="code-string">"5 + 3 = "</span> + resultado);
+    
+    <span class="code-comment">// Llamar método void</span>
+    saludar(<span class="code-string">"Ana"</span>);
+}</div>
+            </div>
+        </div>
+
+        <!-- CLASES Y OBJETOS -->
+        <div id="clases" class="section hidden">
+            <div class="card">
+                <h2>🏛️ Clases y Objetos</h2>
+                
+                <h3>Definición de una Clase</h3>
+                <div class="code"><span class="code-keyword">public class</span> <span class="code-type">Persona</span> {
+    <span class="code-comment">// Atributos</span>
+    <span class="code-keyword">private String</span> nombre;
+    <span class="code-keyword">private int</span> edad;
+    
+    <span class="code-comment">// Constructor</span>
+    <span class="code-keyword">public</span> Persona(<span class="code-type">String</span> nombre, <span class="code-keyword">int</span> edad) {
+        <span class="code-keyword">this</span>.nombre = nombre;
+        <span class="code-keyword">this</span>.edad = edad;
+    }
+    
+    <span class="code-comment">// Métodos</span>
+    <span class="code-keyword">public void</span> saludar() {
+        <span class="code-type">System</span>.out.println(<span class="code-string">"Hola, soy "</span> + nombre);
+    }
+}</div>
+                
+                <h3>Uso de Objetos</h3>
+                <div class="code"><span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+    <span class="code-comment">// Crear objeto</span>
+    <span class="code-type">Persona</span> persona1 = <span class="code-keyword">new</span> <span class="code-type">Persona</span>(<span class="code-string">"Ana"</span>, <span class="code-number">25</span>);
+    
+    <span class="code-comment">// Usar métodos del objeto</span>
+    persona1.saludar();  <span class="code-comment">// "Hola, soy Ana"</span>
+}</div>
+            </div>
+        </div>
+
+        <!-- STRINGS -->
+        <div id="string" class="section hidden">
+            <div class="card">
+                <h2>📝 Manejo de Strings</h2>
+                
+                <h3>Operaciones Básicas</h3>
+                <div class="code"><span class="code-type">String</span> nombre = <span class="code-string">"Juan"</span>;
+<span class="code-type">String</span> apellido = <span class="code-string">"Pérez"</span>;
+
+<span class="code-comment">// Concatenación</span>
+<span class="code-type">String</span> nombreCompleto = nombre + <span class="code-string">" "</span> + apellido;
+
+<span class="code-comment">// Longitud</span>
+<span class="code-keyword">int</span> longitud = nombreCompleto.length();
+
+<span class="code-comment">// Comparación (NO usar ==)</span>
+<span class="code-keyword">boolean</span> igual = nombre.equals(<span class="code-string">"Juan"</span>);</div>
+                
+                <h3>Métodos Útiles</h3>
+                <div class="code"><span class="code-type">String</span> texto = <span class="code-string">"Hola Mundo"</span>;
+
+<span class="code-comment">// Convertir a mayúsculas/minúsculas</span>
+<span class="code-type">String</span> mayusculas = texto.toUpperCase();
+<span class="code-type">String</span> minusculas = texto.toLowerCase();
+
+<span class="code-comment">// Extraer partes</span>
+<span class="code-type">String</span> subcadena = texto.substring(<span class="code-number">0</span>, <span class="code-number">4</span>);  <span class="code-comment">// "Hola"</span>
+
+<span class="code-comment">// Buscar</span>
+<span class="code-keyword">int</span> posicion = texto.indexOf(<span class="code-string">"Mundo"</span>);  <span class="code-comment">// 5</span></div>
+            </div>
+        </div>
+
+        <!-- EXCEPCIONES -->
+        <div id="excepciones" class="section hidden">
+            <div class="card">
+                <h2>🚨 Manejo de Excepciones</h2>
+                
+                <h3>Try-Catch Básico</h3>
+                <div class="code"><span class="code-keyword">try</span> {
+    <span class="code-comment">// Código que puede generar errores</span>
+    <span class="code-keyword">int</span> resultado = <span class="code-number">10</span> / <span class="code-number">0</span>;
+} <span class="code-keyword">catch</span> (<span class="code-type">ArithmeticException</span> e) {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Error: División por cero"</span>);
+}</div>
+                
+                <h3>Try-Catch con Finally</h3>
+                <div class="code"><span class="code-keyword">try</span> {
+    <span class="code-keyword">int</span>[] numeros = {<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>};
+    <span class="code-type">System</span>.out.println(numeros[<span class="code-number">5</span>]);
+    
+} <span class="code-keyword">catch</span> (<span class="code-type">ArrayIndexOutOfBoundsException</span> e) {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Índice no válido"</span>);
+    
+} <span class="code-keyword">finally</span> {
+    <span class="code-type">System</span>.out.println(<span class="code-string">"Este código siempre se ejecuta"</span>);
+}</div>
+            </div>
+        </div>
+
+        <!-- COLECCIONES -->
+        <div id="colecciones" class="section hidden">
+            <div class="card">
+                <h2>🗂️ Colecciones (ArrayList)</h2>
+                
+                <h3>Uso Básico de ArrayList</h3>
+                <div class="code"><span class="code-comment">// Importar la clase</span>
+<span class="code-keyword">import</span> java.util.ArrayList;
+
+<span class="code-comment">// Crear ArrayList</span>
+<span class="code-type">ArrayList</span>&lt;<span class="code-type">String</span>&gt; frutas = <span class="code-keyword">new</span> <span class="code-type">ArrayList</span>&lt;&gt;();
+
+<span class="code-comment">// Añadir elementos</span>
+frutas.add(<span class="code-string">"manzana"</span>);
+frutas.add(<span class="code-string">"naranja"</span>);
+frutas.add(<span class="code-string">"plátano"</span>);
+
+<span class="code-comment">// Obtener elementos</span>
+<span class="code-type">String</span> primera = frutas.get(<span class="code-number">0</span>);</div>
+                
+                <h3>Recorrer ArrayList</h3>
+                <div class="code"><span class="code-type">ArrayList</span>&lt;<span class="code-type">Integer</span>&gt; numeros = <span class="code-keyword">new</span> <span class="code-type">ArrayList</span>&lt;&gt;();
+numeros.add(<span class="code-number">10</span>);
+numeros.add(<span class="code-number">20</span>);
+numeros.add(<span class="code-number">30</span>);
+
+<span class="code-comment">// Con for-each</span>
+<span class="code-keyword">for</span> (<span class="code-keyword">int</span> numero : numeros) {
+    <span class="code-type">System</span>.out.println(numero);
+}</div>
+            </div>
+        </div>
+
+        <!-- PATRONES COMUNES -->
+        <div id="patrones" class="section hidden">
+            <div class="card">
+                <h2>🎯 Patrones y Ejemplos Comunes</h2>
+                
+                <h3>Leer Entrada del Usuario</h3>
+                <div class="code"><span class="code-keyword">import</span> java.util.Scanner;
+
+<span class="code-keyword">public class</span> <span class="code-type">EntradaUsuario</span> {
+    <span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+        <span class="code-type">Scanner</span> scanner = <span class="code-keyword">new</span> <span class="code-type">Scanner</span>(<span class="code-type">System</span>.in);
+        
+        <span class="code-type">System</span>.out.print(<span class="code-string">"Introduce tu nombre: "</span>);
+        <span class="code-type">String</span> nombre = scanner.nextLine();
+        
+        <span class="code-type">System</span>.out.println(<span class="code-string">"Hola "</span> + nombre);
+        
+        scanner.close();
+    }
+}</div>
+                
+                <h3>Generar Números Aleatorios</h3>
+                <div class="code"><span class="code-keyword">import</span> java.util.Random;
+
+<span class="code-keyword">public class</span> <span class="code-type">Aleatorios</span> {
+    <span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+        <span class="code-type">Random</span> random = <span class="code-keyword">new</span> <span class="code-type">Random</span>();
+        
+        <span class="code-comment">// Número entre 0 y 99</span>
+        <span class="code-keyword">int</span> numero = random.nextInt(<span class="code-number">100</span>);
+        
+        <span class="code-type">System</span>.out.println(<span class="code-string">"Número aleatorio: "</span> + numero);
+    }
+}</div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn" onclick="showSection('index')">📚 Volver al Índice</button>
+            <button class="btn" onclick="scrollToTop()">⬆️ Volver Arriba</button>
+        </div>
+        
+        <footer>
+            <p>Guia práctica para programar de Juan José Sánchez Cosín - Especializado en Java</p>
+            <p>💡 Guarda esta página en los favoritos para tenerla siempre a mano</p>
+        </footer>
+    </div>
+
+    <script>
+        // Mostrar u ocultar secciones
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Mostrar la sección solicitada
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Si no es el índice, desplazarse a la parte superior de la sección
+            if (sectionId !== 'index') {
+                setTimeout(() => {
+                    document.getElementById(sectionId).scrollIntoView({behavior: 'smooth'});
+                }, 100);
+            }
+        }
+        
+        // Filtrar contenido por búsqueda
+        function filterContent(searchTerm) {
+            const sections = document.querySelectorAll('.section:not(#index)');
+            const lowerSearchTerm = searchTerm.toLowerCase();
+            
+            if (searchTerm.length < 2) {
+                showSection('index');
+                return;
+            }
+            
+            let found = false;
+            sections.forEach(section => {
+                const content = section.textContent.toLowerCase();
+                if (content.includes(lowerSearchTerm)) {
+                    section.classList.remove('hidden');
+                    found = true;
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+            
+            if (!found) {
+                showSection('index');
+            }
+        }
+        
+        // Función para volver al inicio
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+        
+        // Función para alternar modo oscuro
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            
+            // Guardar preferencia
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+        
+        // Comprobar preferencia guardada al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                document.body.classList.add('dark-mode');
+            }
+            
+            // Mostrar el índice por defecto
+            showSection('index');
+        });
+    </script>
+</body>
+
+</html>
