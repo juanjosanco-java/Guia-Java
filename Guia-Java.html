@@ -328,6 +328,48 @@
             color: #666;
         }
 
+        /* NUEVOS ESTILOS PARA LA EXPLICACIÓN DETALLADA */
+        .line-explanation {
+            background-color: #f8f9fa;
+            border-left: 3px solid #4caf50;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.85rem;
+            color: #333;
+        }
+
+        .exercise-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+        }
+
+        .code-line {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        .line-number {
+            background-color: #2d2d2d;
+            color: #858585;
+            padding: 2px 8px;
+            margin-right: 10px;
+            min-width: 40px;
+            text-align: right;
+            border-right: 1px solid #444;
+        }
+
+        .line-content {
+            flex: 1;
+            color: #d4d4d4;
+        }
+
         @media (max-width: 480px) {
             body {
                 font-size: 13px;
@@ -367,7 +409,7 @@
             <button class="btn" onclick="toggleDarkMode()">🌙 Modo Oscuro</button>
             <button class="btn" onclick="scrollToTop()">⬆️ Arriba</button>
             <button class="btn btn-secondary" onclick="showSection('index')">📚 Índice</button>
-            <button class="btn btn-success" onclick="showSection('ejercicios')">🎯 Ejercicios Unidad 2</button>
+            <button class="btn btn-success" onclick="showSection('ejercicios')">🎯 Ejercicios</button>
         </div>
         
         <div class="search-container">
@@ -397,7 +439,7 @@
         <!-- EJERCICIOS UNIDAD 2 -->
         <div id="ejercicios" class="section hidden">
             <div class="card">
-                <h2>🎯 Ejercicios Unidad 2 - Análisis Completo</h2>
+                <h2>🎯 Ejercicios - Análisis Completo</h2>
                 
                 <div class="step-by-step">
                     <div class="step">
@@ -422,6 +464,17 @@
                     </div>
                 </div>
             </div>
+            
+            <div class="card">
+    <h3>📚 Índice de Ejercicios</h3>
+    <div class="topic-index">
+        <div class="topic-btn" onclick="scrollToExercise('unidad2')">📖 Unidad 2</div>
+        <div class="topic-btn" onclick="scrollToExercise('unidad3')">📖 Unidad 3 (Próximamente)</div>
+        <div class="topic-btn" onclick="scrollToExercise('unidad4')">📖 Unidad 4 (Próximamente)</div>
+    </div>
+</div>
+
+    <h3 id="unidad2">📖 Unidad 2 - Ejercicios Básicos</h3>
 
             <!-- EJERCICIO 1 -->
             <div class="card">
@@ -915,7 +968,7 @@ x--;      <span class="code-comment">// x = 6</span></div>
             </div>
         </div>
 
-        <!-- ARRAYS -->
+        <!-- ARRAYS - CON LA NUEVA EXPLICACIÓN DETALLADA -->
         <div id="arrays" class="section hidden">
             <div class="card">
                 <h2>📊 Arrays (Arreglos)</h2>
@@ -942,6 +995,145 @@ numeros[<span class="code-number">1</span>] = <span class="code-number">25</span
 
 <span class="code-comment">// Longitud del array</span>
 <span class="code-keyword">int</span> longitud = numeros.length;  <span class="code-comment">// 5</span></div>
+            </div>
+
+            <!-- NUEVA SECCIÓN: EXPLICACIÓN DETALLADA DEL EJERCICIO DE GESTIÓN DE ALUMNOS -->
+            <div class="card">
+                <div class="exercise-header">
+                    <h2>🎓 Ejercicio Completo: Gestión de Calificaciones de Alumnos</h2>
+                    <p>Análisis línea por línea según la guía del profesor</p>
+                </div>
+
+                <div class="analysis">
+                    <strong>📝 ENUNCIADO COMPLETO:</strong><br>
+                    1. Pedir cuántos alumnos hay<br>
+                    2. Guardar notas en array de double<br>
+                    3. Menú repetitivo con opciones:<br>
+                    &nbsp;&nbsp;a) Mostrar todas las notas<br>
+                    &nbsp;&nbsp;b) Calcular y mostrar promedio<br>
+                    &nbsp;&nbsp;c) Contar aprobados y suspensos<br>
+                    &nbsp;&nbsp;d) Mostrar nota más alta y más baja<br>
+                    &nbsp;&nbsp;e) Salir<br>
+                    4. El menú se repite hasta elegir salir
+                </div>
+
+                <h3>🔍 EXPLICACIÓN LÍNEA POR LÍNEA</h3>
+
+                <!-- CÓDIGO COMPLETO CON EXPLICACIONES -->
+                <div class="code">
+<span class="code-keyword">import</span> java.util.Scanner;
+
+<span class="code-keyword">public class</span> <span class="code-type">GestionAlumnos</span> {
+    <span class="code-keyword">public static void</span> main(<span class="code-type">String</span>[] args) {
+        
+        <span class="code-type">Scanner</span> teclado = <span class="code-keyword">new</span> <span class="code-type">Scanner</span>(<span class="code-type">System</span>.in);
+
+        <span class="code-type">System</span>.out.println(<span class="code-string">"¿Cuantos alumnos hay?"</span>);
+        <span class="code-keyword">int</span> valor = teclado.nextInt();
+        teclado.nextLine();
+
+        <span class="code-keyword">double</span>[] notas = <span class="code-keyword">new double</span>[valor];
+
+        <span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = <span class="code-number">0</span>; i < valor; i++) {
+            <span class="code-type">System</span>.out.println(<span class="code-string">"Ingresa las notas del alumno "</span> + (i + <span class="code-number">1</span>) + <span class="code-string">": "</span>);
+            notas [i] = teclado.nextDouble();
+            teclado.nextLine();
+        }
+
+        <span class="code-type">String</span> opcion;
+        <span class="code-keyword">do</span> {
+            <span class="code-type">System</span>.out.println(<span class="code-string">"\n--- MENÚ ---"</span>);
+            <span class="code-type">System</span>.out.println(<span class="code-string">"a) Mostrar todas las notas"</span>);
+            <span class="code-type">System</span>.out.println(<span class="code-string">"b) Calcular y mostrar el promedio"</span>);
+            <span class="code-type">System</span>.out.println(<span class="code-string">"c) Mostrar aprobados y suspensos"</span>);
+            <span class="code-type">System</span>.out.println(<span class="code-string">"d) Mostrar notas más altas y más bajas"</span>);
+            <span class="code-type">System</span>.out.println(<span class="code-string">"e) Salir"</span>);
+            <span class="code-type">System</span>.out.println(<span class="code-string">"Elige una opción"</span>);
+            opcion = teclado.nextLine();
+
+            <span class="code-keyword">switch</span> (opcion){
+                <span class="code-keyword">case</span> <span class="code-string">"a"</span>:
+                    <span class="code-keyword">int</span> i = <span class="code-number">0</span>;
+                    <span class="code-keyword">while</span> (i < valor) {
+                        <span class="code-type">System</span>.out.println(<span class="code-string">"Alumno "</span> + (i + <span class="code-number">1</span>) + <span class="code-string">": "</span> + notas[i]);
+                        i++;
+                    }
+                    <span class="code-keyword">break</span>;
+                <span class="code-keyword">case</span> <span class="code-string">"b"</span>:
+                    <span class="code-keyword">double</span> suma = <span class="code-number">0</span>;
+                    <span class="code-keyword">int</span> j = <span class="code-number">0</span>;
+                    <span class="code-keyword">while</span> (j < valor) {
+                        suma = suma + notas[j];
+                        j++;
+                    }
+                    <span class="code-keyword">double</span> promedio = suma / valor;
+                    <span class="code-type">System</span>.out.println(<span class="code-string">"El promedio es: "</span> + promedio);
+                    <span class="code-keyword">break</span>;
+                <span class="code-keyword">case</span> <span class="code-string">"c"</span>:
+                    <span class="code-keyword">int</span> aprobados = <span class="code-number">0</span>;
+                    <span class="code-keyword">int</span> suspensos = <span class="code-number">0</span>;
+                    <span class="code-keyword">int</span> k = <span class="code-number">0</span>;
+                    <span class="code-keyword">while</span> (k < valor) {
+                        <span class="code-keyword">if</span> (notas[k] >= <span class="code-number">5</span>) {
+                            aprobados++;
+                        } <span class="code-keyword">else</span> {
+                            suspensos++;
+                        }
+                        k++;
+                    }
+                    <span class="code-type">System</span>.out.println(<span class="code-string">"Aprobados: "</span> + aprobados);
+                    <span class="code-type">System</span>.out.println(<span class="code-string">"Suspensos: "</span> + suspensos);
+                    <span class="code-keyword">break</span>;
+                <span class="code-keyword">case</span> <span class="code-string">"d"</span>:
+                    <span class="code-keyword">double</span> max = notas[<span class="code-number">0</span>];
+                    <span class="code-keyword">double</span> min = notas[<span class="code-number">0</span>];
+                    <span class="code-keyword">int</span> m = <span class="code-number">1</span>;
+                    <span class="code-keyword">while</span> (m < valor) {
+                        <span class="code-keyword">if</span> (notas[m] > max) {
+                            max = notas[m];
+                        }
+                        <span class="code-keyword">if</span> (notas[m] < min) {
+                            min = notas[m];
+                        }
+                        m++;
+                    }
+                    <span class="code-type">System</span>.out.println(<span class="code-string">"Nota más alta: "</span> + max);
+                    <span class="code-type">System</span>.out.println(<span class="code-string">"Nota más baja: "</span> + min);
+                    <span class="code-keyword">break</span>;
+                <span class="code-keyword">case</span> <span class="code-string">"e"</span>:
+                    <span class="code-type">System</span>.out.println(<span class="code-string">"Saliendo del programa..."</span>);
+                    <span class="code-keyword">break</span>;
+                <span class="code-keyword">default</span>:
+                    <span class="code-type">System</span>.out.println(<span class="code-string">"Opción no válida"</span>);
+            }
+        } <span class="code-keyword">while</span> (!opcion.equals(<span class="code-string">"e"</span>));
+    }
+}</div>
+
+                <div class="tip">
+                    <strong>🎯 PATRONES IDENTIFICADOS SEGÚN LA GUÍA:</strong><br>
+                    • <strong>Array unidimensional</strong> (sección 7.2 de la guía)<br>
+                    • <strong>Bucle do-while</strong> para menús (sección 5.6.2)<br>
+                    • <strong>Switch para opciones múltiples</strong> (sección 5.5.4)<br>
+                    • <strong>Estructura idéntica</strong> a los ejemplos del profesor
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ PUNTOS CLAVE A RECORDAR:</strong><br>
+                    1. Siempre usar <code>teclado.nextLine()</code> después de <code>nextInt()</code> o <code>nextDouble()</code><br>
+                    2. Los arrays empiezan en posición 0<br>
+                    3. El switch necesita <code>break</code> en cada caso<br>
+                    4. El do-while garantiza que el menú se muestre al menos una vez
+                </div>
+
+                <div class="explanation">
+                    <strong>📚 EXPLICACIÓN POR BLOQUES:</strong><br>
+                    <strong>1. Configuración inicial (líneas 1-6):</strong> Importar Scanner y crear la clase principal<br>
+                    <strong>2. Entrada de datos (líneas 8-18):</strong> Pedir número de alumnos y llenar el array<br>
+                    <strong>3. Menú principal (líneas 20-65):</strong> Bucle do-while con switch para las opciones<br>
+                    <strong>4. Casos del menú (líneas 31-62):</strong> Cada opción implementa una funcionalidad específica<br>
+                    <strong>5. Control de flujo (línea 65):</strong> Condición para repetir el menú hasta elegir "e"
+                </div>
             </div>
         </div>
 
@@ -1218,6 +1410,13 @@ numeros.add(<span class="code-number">30</span>);
             // Mostrar el índice por defecto
             showSection('index');
         });
+
+        function scrollToExercise(exerciseId) {
+    const element = document.getElementById(exerciseId);
+    if (element) {
+        element.scrollIntoView({behavior: 'smooth'});
+    }
+}
     </script>
 </body>
 </html>
